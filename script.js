@@ -11,7 +11,11 @@ const choices = [`Rock`, `Paper`, `Scissors`];
 
 let humanScore = 0;
 let computerScore = 0;
+
 const resultsDiv = document.getElementById('results');
+
+const playerScoreSpan = document.getElementById('player-score');
+const computerScoreSpan = document.getElementById('computer-score');
 
 function getComputerChoice() {
     const randomIndex = Math.floor(Math.random () * 3);

@@ -63,24 +63,6 @@ scissorsBtn.addEventListener('click', function(){
     resultsDiv.textContent = result;
 });
 
-//function playGame() {
-    //console.log(playRound(getPlayerChoice(), getComputerChoice()));
-    //console.log(playRound(getPlayerChoice(), getComputerChoice()));
-    //console.log(playRound(getPlayerChoice(), getComputerChoice()));
-    //console.log(playRound(getPlayerChoice(), getComputerChoice()));
-    //console.log(playRound(getPlayerChoice(), getComputerChoice()));
-
-    //if (humanScore > computerScore) {
-        //console.log(`You win! ${humanScore}-${computerScore}`);
-    //} else if (computerScore > humanScore) {
-        //console.log(`GAME OVER! ${humanScore}-${computerScore}`);
-    //} else {
-        //console.log(`It's a tie! ${humanScore}-${computerScore}`);
-    //}
-//}
-
 function capitalizeFirst(string) {
     return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
-
-//playGame();

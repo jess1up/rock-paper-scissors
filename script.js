@@ -41,6 +41,27 @@ function playRound(playerSelection, computerSelection) {
     }
 }
 
+const rockBtn = document.getElementById('rock');
+
+rockBtn.addEventListener('click', function(){
+    const result = playRound('rock', getComputerChoice());
+    console.log(result);
+});
+
+const paperBtn = document.getElementById('paper');
+
+paperBtn.addEventListener('click', function(){
+    const result = playRound('paper', getComputerChoice());
+    console.log(result);
+});
+
+const scissorsBtn = document.getElementById('scissors');
+
+rockBtn.addEventListener('click', function(){
+    const result = playRound('scissors', getComputerChoice());
+    console.log(result);
+});
+
 //function playGame() {
     //console.log(playRound(getPlayerChoice(), getComputerChoice()));
     //console.log(playRound(getPlayerChoice(), getComputerChoice()));

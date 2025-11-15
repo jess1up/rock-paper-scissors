@@ -50,6 +50,8 @@ const rockBtn = document.getElementById('rock');
 
 rockBtn.addEventListener('click', function(){
     const result = playRound('rock', getComputerChoice());
+    playerScoreSpan.textContent = humanScore;
+    computerScoreSpan.textContent = computerScore;
     resultsDiv.textContent = result;
 });
 
@@ -57,6 +59,8 @@ const paperBtn = document.getElementById('paper');
 
 paperBtn.addEventListener('click', function(){
     const result = playRound('paper', getComputerChoice());
+    playerScoreSpan.textContent = humanScore;
+    computerScoreSpan.textContent = computerScore;
     resultsDiv.textContent = result;
 });
 
@@ -64,6 +68,8 @@ const scissorsBtn = document.getElementById('scissors');
 
 scissorsBtn.addEventListener('click', function(){
     const result = playRound('scissors', getComputerChoice());
+    playerScoreSpan.textContent = humanScore;
+    computerScoreSpan.textContent = computerScore;
     resultsDiv.textContent = result;
 });
 

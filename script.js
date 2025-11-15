@@ -11,6 +11,7 @@ const choices = [`Rock`, `Paper`, `Scissors`];
 
 let humanScore = 0;
 let computerScore = 0;
+const resultsDiv = document.getElementById('results');
 
 function getComputerChoice() {
     const randomIndex = Math.floor(Math.random () * 3);
@@ -45,21 +46,21 @@ const rockBtn = document.getElementById('rock');
 
 rockBtn.addEventListener('click', function(){
     const result = playRound('rock', getComputerChoice());
-    console.log(result);
+    resultsDiv.textContent = result;
 });
 
 const paperBtn = document.getElementById('paper');
 
 paperBtn.addEventListener('click', function(){
     const result = playRound('paper', getComputerChoice());
-    console.log(result);
+    resultsDiv.textContent = result;
 });
 
 const scissorsBtn = document.getElementById('scissors');
 
-rockBtn.addEventListener('click', function(){
+scissorsBtn.addEventListener('click', function(){
     const result = playRound('scissors', getComputerChoice());
-    console.log(result);
+    resultsDiv.textContent = result;
 });
 
 //function playGame() {

@@ -1,16 +1,12 @@
-// Define game choices: ['rock', 'paper', 'scissors']
-// Create function to get computer's random choice
-// Create function to get player's choice
-// Create function to play single round
-// Compare choices and determine winner
-// Display results
-// Handle invalid inputs
-
-
 const choices = [`Rock`, `Paper`, `Scissors`];
 
 let humanScore = 0;
 let computerScore = 0;
+
+const resultsDiv = document.getElementById('results');
+
+const playerScoreSpan = document.getElementById('player-score');
+const computerScoreSpan = document.getElementById('computer-score');
 
 function getComputerChoice() {
     const randomIndex = Math.floor(Math.random () * 3);
@@ -41,24 +37,50 @@ function playRound(playerSelection, computerSelection) {
     }
 }
 
-function playGame() {
-    console.log(playRound(getPlayerChoice(), getComputerChoice()));
-    console.log(playRound(getPlayerChoice(), getComputerChoice()));
-    console.log(playRound(getPlayerChoice(), getComputerChoice()));
-    console.log(playRound(getPlayerChoice(), getComputerChoice()));
-    console.log(playRound(getPlayerChoice(), getComputerChoice()));
-
-    if (humanScore > computerScore) {
-        console.log(`You win! ${humanScore}-${computerScore}`);
-    } else if (computerScore > humanScore) {
-        console.log(`GAME OVER! ${humanScore}-${computerScore}`);
-    } else {
-        console.log(`It's a tie! ${humanScore}-${computerScore}`);
-    }
-}
-
 function capitalizeFirst(string) {
     return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
-playGame();
+function checkGameEnd() {
+    if (humanScore === 5 || computerScore === 5) {
+        humanScore = 0;
+        computerScore = 0;
+        playerScoreSpan.textContent = '0';
+        computerScoreSpan.textContent = '0';
+        return "Game Over! " + (humanScore === 5 ? "You Win!" : "Computer Wins!");
+    }
+    return null;
+}
+
+const rockBtn = document.getElementById('rock');
+
+rockBtn.addEventListener('click', function(){
+    const result = playRound('rock', getComputerChoice());
+    playerScoreSpan.textContent = humanScore;
+    computerScoreSpan.textContent = computerScore;
+    
+    const gameEndMessage = checkGameEnd();
+    resultsDiv.textContent = gameEndMessage || result;
+});
+
+const paperBtn = document.getElementById('paper');
+
+paperBtn.addEventListener('click', function(){
+    const result = playRound('paper', getComputerChoice());
+    playerScoreSpan.textContent = humanScore;
+    computerScoreSpan.textContent = computerScore;
+    
+    const gameEndMessage = checkGameEnd();
+    resultsDiv.textContent = gameEndMessage || result;
+});
+
+const scissorsBtn = document.getElementById('scissors');
+
+scissorsBtn.addEventListener('click', function(){
+    const result = playRound('scissors', getComputerChoice());
+    playerScoreSpan.textContent = humanScore;
+    computerScoreSpan.textContent = computerScore;
+    
+    const gameEndMessage = checkGameEnd();
+    resultsDiv.textContent = gameEndMessage || result;
+});

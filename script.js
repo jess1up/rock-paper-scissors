@@ -46,13 +46,26 @@ function playRound(playerSelection, computerSelection) {
     }
 }
 
+function checkGameEnd() {
+    if (humanScore === 5 || computerScore === 5) {
+        humanScore = 0;
+        computerScore = 0;
+        playerScoreSpan.textContent = '0';
+        computerScoreSpan.textContent = '0';
+        return "Game Over! " + (humanScore === 5 ? "You Win!" : "Computer Wins!");
+    }
+    return null;
+}
+
 const rockBtn = document.getElementById('rock');
 
 rockBtn.addEventListener('click', function(){
     const result = playRound('rock', getComputerChoice());
     playerScoreSpan.textContent = humanScore;
     computerScoreSpan.textContent = computerScore;
-    resultsDiv.textContent = result;
+    
+    const gameEndMessage = checkGameEnd();
+    resultsDiv.textContent = gameEndMessage || result;
 });
 
 const paperBtn = document.getElementById('paper');
@@ -61,7 +74,9 @@ paperBtn.addEventListener('click', function(){
     const result = playRound('paper', getComputerChoice());
     playerScoreSpan.textContent = humanScore;
     computerScoreSpan.textContent = computerScore;
-    resultsDiv.textContent = result;
+    
+    const gameEndMessage = checkGameEnd();
+    resultsDiv.textContent = gameEndMessage || result;
 });
 
 const scissorsBtn = document.getElementById('scissors');
@@ -70,7 +85,9 @@ scissorsBtn.addEventListener('click', function(){
     const result = playRound('scissors', getComputerChoice());
     playerScoreSpan.textContent = humanScore;
     computerScoreSpan.textContent = computerScore;
-    resultsDiv.textContent = result;
+    
+    const gameEndMessage = checkGameEnd();
+    resultsDiv.textContent = gameEndMessage || result;
 });
 
 function capitalizeFirst(string) {

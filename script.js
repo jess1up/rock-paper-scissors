@@ -1,12 +1,3 @@
-// Define game choices: ['rock', 'paper', 'scissors']
-// Create function to get computer's random choice
-// Create function to get player's choice
-// Create function to play single round
-// Compare choices and determine winner
-// Display results
-// Handle invalid inputs
-
-
 const choices = [`Rock`, `Paper`, `Scissors`];
 
 let humanScore = 0;
@@ -44,6 +35,10 @@ function playRound(playerSelection, computerSelection) {
         computerScore++;
         return `You lose! ${capitalizeFirst(computerSelection)} beats ${capitalizeFirst(playerSelection)}`;
     }
+}
+
+function capitalizeFirst(string) {
+    return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
 function checkGameEnd() {
@@ -89,7 +84,3 @@ scissorsBtn.addEventListener('click', function(){
     const gameEndMessage = checkGameEnd();
     resultsDiv.textContent = gameEndMessage || result;
 });
-
-function capitalizeFirst(string) {
-    return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
-}
